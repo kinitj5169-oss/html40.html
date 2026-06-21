@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Traffic Signal</title>
+<style>
+body{
+text-align:center;
+font-family:Arial;
+background:#f2f2f2;
+margin:0;
+padding:0;
+}
+.top{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:30px;
+margin-top:30px;
+}
+.side{
+display:flex;
+gap:10px;
+}
+.light{
+width:50px;
+height:50px;
+border-radius:50%;
+transition:0.4s ease;
+cursor:pointer;
+}
+.light:hover{
+transform:scale(1.2);
+box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+.red{
+background:red;
+}
+.yellow{
+background:yellow;
+}
+.green{
+background:green;
+}
+.box{
+width:150px;
+padding:20px;
+border:3px solid black;
+margin:auto;
+margin-top:40px;
+background:white;
+border-radius:15px;
+box-shadow:0 0 15px gray;
+}
+.signal{
+width:80px;
+height:80px;
+border-radius:50%;
+background:blue;
+margin:15px auto;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:all 0.4s ease;
+}
+.signal:hover{
+transform:scale(1.1);
+}
+h1{
+color:black;
+}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="side">
+<div class="light red"></div>
+<div class="light yellow"></div>
+<div class="light green"></div>
+</div>
+<h1>🚦 TRAFFIC SIGNAL 🚦</h1>
+<div class="side">
+<div class="light red"></div>
+<div class="light yellow"></div>
+<div class="light green"></div>
+</div>
+</div>
+<div class="box">
+<div class="signal"
+onmouseover="stop(this)"
+onmouseout="leave1(this)">
+</div>
+<div class="signal"
+onmouseover="ready(this)"
+onmouseout="leave2(this)">
+</div>
+<div class="signal"
+onmouseover="go(this)"
+onmouseout="leave3(this)">
+</div>
+</div>
+<script>
+function stop(x){
+x.style.background="red";
+x.style.boxShadow="0 0 35px red";
+x.innerHTML="STOP";
+x.style.transform="scale(1.15)";
+}
+function leave1(x){
+x.style.background="blue";
+x.style.boxShadow="0 0 15px blue";
+x.innerHTML="LEAVE";
+x.style.transform="scale(1)";
+}
+function ready(x){
+x.style.background="yellow";
+x.style.boxShadow="0 0 35px yellow";
+x.innerHTML="READY";
+x.style.color="black";
+x.style.transform="scale(1.15)";
+}
+function leave2(x){
+x.style.background="blue";
+x.style.boxShadow="0 0 15px blue";
+x.innerHTML="LEAVE";
+x.style.color="white";
+x.style.transform="scale(1)";
+}
+function go(x){
+x.style.background="green";
+x.style.boxShadow="0 0 35px green";
+x.innerHTML="GO";
+x.style.transform="scale(1.15)";
+}
+function leave3(x){
+x.style.background="blue";
+x.style.boxShadow="0 0 15px blue";
+x.innerHTML="LEAVE";
+x.style.transform="scale(1)";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Digital Resume</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+cursor:none;
+}
+
+/* Force custom cursor everywhere */
+
+*,
+*::before,
+*::after{
+cursor:none !important;
+}
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+.cursor{
+    width:25px;
+    height:25px;
+
+    border:2px solid cyan;
+    border-radius:50%;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    pointer-events:none;
+
+    transform:translate(-50%,-50%);
+
+    box-shadow:
+    0 0 10px cyan,
+    0 0 20px cyan,
+    0 0 40px cyan;
+
+    z-index:99999;
+
+    transition:
+    width .2s ease,
+    height .2s ease;
+}
+.progress-bar{
+position:fixed;
+top:0;
+left:0;
+height:5px;
+width:0%;
+background:linear-gradient(90deg,cyan,magenta);
+z-index:999;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.3);
+backdrop-filter:blur(10px);
+z-index:100;
+}
+
+nav h1{
+color:cyan;
+letter-spacing:2px;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:cyan;
+}
+
+section{
+min-height:100vh;
+padding:120px 10%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero h1{
+font-size:5rem;
+background:linear-gradient(90deg,cyan,magenta);
+-webkit-background-clip:text;
+color:transparent;
+margin-bottom:20px;
+}
+
+.typing{
+font-size:1.5rem;
+height:40px;
+margin-bottom:20px;
+color:#ccc;
+}
+
+.hero p{
+max-width:800px;
+line-height:1.8;
+color:#bbb;
+font-size:1.1rem;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:14px 35px;
+border-radius:40px;
+background:linear-gradient(90deg,cyan,magenta);
+text-decoration:none;
+color:white;
+transition:.4s;
+box-shadow:0 0 20px cyan;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+.card{
+width:100%;
+max-width:1150px;
+background:rgba(255,255,255,.05);
+padding:40px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(0,255,255,.15);
+transform:translateY(100px);
+opacity:0;
+transition:1s;
+}
+
+.card.show{
+transform:translateY(0);
+opacity:1;
+}
+
+h2{
+font-size:2.8rem;
+margin-bottom:30px;
+color:cyan;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.about-grid img{
+width:100%;
+border-radius:25px;
+box-shadow:0 0 30px cyan;
+}
+
+.about-text{
+line-height:1.9;
+font-size:1.1rem;
+color:#ddd;
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.project-card{
+background:#0c1022;
+padding:25px;
+border-radius:20px;
+transition:.5s;
+border:1px solid rgba(255,255,255,.1);
+transform-style:preserve-3d;
+}
+
+.project-card:hover{
+transform:rotateY(10deg) scale(1.04);
+box-shadow:0 0 30px cyan;
+}
+
+.project-card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.project-card h3{
+margin-bottom:15px;
+color:cyan;
+}
+
+.project-card p{
+line-height:1.7;
+color:#ccc;
+}
+
+.tags{
+margin-top:15px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.tags span{
+padding:8px 15px;
+background:rgba(0,255,255,.1);
+border:1px solid cyan;
+border-radius:30px;
+font-size:.9rem;
+}
+
+.timeline{
+display:flex;
+flex-direction:column;
+gap:25px;
+}
+
+.timeline-box{
+padding:25px;
+background:#0c1022;
+border-left:4px solid cyan;
+border-radius:15px;
+}
+
+.timeline-box h3{
+margin-bottom:10px;
+color:cyan;
+}
+
+.timeline-box p{
+color:#ccc;
+line-height:1.7;
+}
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.skill{
+padding:25px;
+background:#0c1022;
+text-align:center;
+border-radius:20px;
+transition:.4s;
+}
+
+.skill:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px cyan;
+}
+
+.skill h3{
+color:cyan;
+margin-bottom:10px;
+}
+
+.contact-box{
+text-align:center;
+}
+
+.contact-box p{
+margin:15px 0;
+font-size:1.1rem;
+color:#ccc;
+}
+
+.ai-box{
+position:fixed;
+right:20px;
+bottom:20px;
+width:70px;
+height:70px;
+border-radius:50%;
+background:linear-gradient(45deg,cyan,magenta);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:2rem;
+box-shadow:0 0 25px cyan;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="cursor"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+<h1>KINIT</h1>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="skill.html" target="_blank">Skills</a></li>
+<li><a href="project.html" target="_blank">Project</a></li>
+<li><a href="education.html" target="_blank">Education</a></li>
+<li><a href="contact.html" target="_blank">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+<h1>AI Digital Resume</h1>
+
+<div class="typing" id="typing"></div>
+
+<p>
+Creative frontend developer passionate about futuristic UI designs,
+interactive websites and modern web experiences using HTML, CSS and JavaScript.
+</p>
+
+<a href="#" class="btn">Download Resume</a>
+
+</section>
+
+<section id="about">
+
+<div class="card reveal">
+
+<h2>About Me</h2>
+
+<div class="about-grid">
+
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop">
+
+<div class="about-text">
+
+I am a passionate student and frontend developer who enjoys creating
+modern and visually impressive websites.
+
+<br><br>
+
+I have learned programming languages and technologies including
+C, C++, Python, Java, JavaScript, HTML and CSS.
+
+<br><br>
+
+I love experimenting with futuristic UI designs,
+3D effects, glowing animations and AI-inspired interfaces.
+
+<br><br>
+
+Currently, I am learning advanced JavaScript concepts,
+React JS and creative frontend animation techniques.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<div class="card reveal">
+
+<h2>Technical Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill">
+<h3>HTML</h3>
+<p>Advanced</p>
+</div>
+
+<div class="skill">
+<h3>CSS</h3>
+<p>Advanced</p>
+</div>
+
+<div class="skill">
+<h3>JavaScript</h3>
+<p>Intermediate</p>
+</div>
+
+<div class="skill">
+<h3>Java</h3>
+<p>Intermediate</p>
+</div>
+
+<div class="skill">
+<h3>Python</h3>
+<p>Intermediate</p>
+</div>
+
+<div class="skill">
+<h3>C & C++</h3>
+<p>Intermediate</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<div class="card reveal">
+
+<h2>Projects</h2>
+
+<div class="projects">
+
+<div class="project-card">
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+
+<h3>3D Portfolio</h3>
+
+<p>
+Modern futuristic portfolio featuring glassmorphism,
+3D hover animations and interactive effects.
+</p>
+
+<div class="tags">
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+</div>
+
+<a href="#" class="btn">View Project</a>
+
+</div>
+
+<div class="project-card">
+
+<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop">
+
+<h3>AI Assistant UI</h3>
+
+<p>
+Jarvis-inspired AI interface with typing animations,
+neon glow effects and futuristic design.
+</p>
+
+<div class="tags">
+<span>JavaScript</span>
+<span>UI Design</span>
+<span>Animation</span>
+</div>
+
+<a href="#" class="btn">View Project</a>
+
+</div>
+
+<div class="project-card">
+
+<img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop">
+
+<h3>Cyber Dashboard</h3>
+
+<p>
+Advanced cyberpunk dashboard featuring glowing UI,
+interactive cards and futuristic layouts.
+</p>
+
+<div class="tags">
+<span>Dashboard</span>
+<span>CSS</span>
+<span>Frontend</span>
+</div>
+
+<a href="#" class="btn">View Project</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="education">
+
+<div class="card reveal">
+
+<h2>Education Journey</h2>
+
+<div class="timeline">
+
+<div class="timeline-box">
+<h3>Frontend Development</h3>
+<p>
+Learning HTML, CSS and JavaScript to create
+modern and interactive websites.
+</p>
+</div>
+
+<div class="timeline-box">
+<h3>Programming Languages</h3>
+<p>
+Learned C, C++, Python and Java to improve
+problem-solving and programming concepts.
+</p>
+</div>
+
+<div class="timeline-box">
+<h3>Creative UI Design</h3>
+<p>
+Exploring futuristic UI, animations,
+glassmorphism and AI-inspired interfaces.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="card reveal">
+
+<div class="contact-box">
+
+<h2>Contact Me</h2>
+
+<p>Email : yourmail@gmail.com</p>
+<p>Instagram : @yourusername</p>
+<p>Location : India</p>
+
+<a href="#" class="btn">Hire Me</a>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="ai-box">AI</div>
+
+<script>
+
+// Typing Animation
+
+const textArray = [
+'Frontend Developer',
+'Creative Designer',
+'Java Learner',
+'UI/UX Enthusiast'
+];
+
+let typing = document.getElementById('typing');
+let textIndex = 0;
+let charIndex = 0;
+
+function typeEffect(){
+
+if(charIndex < textArray[textIndex].length){
+
+typing.innerHTML += textArray[textIndex].charAt(charIndex);
+
+charIndex++;
+
+setTimeout(typeEffect,100);
+
+}
+
+else{
+
+setTimeout(eraseEffect,1500);
+
+}
+
+}
+
+function eraseEffect(){
+
+if(charIndex > 0){
+
+typing.innerHTML =
+textArray[textIndex].substring(0,charIndex-1);
+
+charIndex--;
+
+setTimeout(eraseEffect,50);
+
+}
+
+else{
+
+textIndex++;
+
+if(textIndex >= textArray.length){
+textIndex = 0;
+}
+
+setTimeout(typeEffect,300);
+
+}
+
+}
+
+typeEffect();
+
+
+// Scroll Reveal
+
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll',()=>{
+
+reveals.forEach(reveal=>{
+
+const top = reveal.getBoundingClientRect().top;
+
+const windowHeight = window.innerHeight;
+
+if(top < windowHeight - 100){
+
+reveal.classList.add('show');
+
+}
+
+});
+
+});
+
+
+// Progress Bar
+
+window.addEventListener('scroll',()=>{
+
+let scrollTop = document.documentElement.scrollTop;
+
+let height =
+document.documentElement.scrollHeight -
+document.documentElement.clientHeight;
+
+let scrolled = (scrollTop / height) * 100;
+
+document.getElementById('progressBar').style.width =
+scrolled + '%';
+
+});
+
+
+
+
+// Custom Cursor
+
+const cursor = document.querySelector(".cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+});
+// Floating Particles
+
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+class Particle{
+
+constructor(){
+
+this.x = Math.random() * canvas.width;
+this.y = Math.random() * canvas.height;
+this.radius = Math.random() * 3;
+this.speedY = Math.random() * 1 + 0.2;
+
+}
+
+update(){
+
+this.y -= this.speedY;
+
+if(this.y < 0){
+
+this.y = canvas.height;
+this.x = Math.random() * canvas.width;
+
+}
+
+}
+
+draw(){
+
+ctx.beginPath();
+
+ctx.arc(this.x,this.y,this.radius,0,Math.PI*2);
+
+ctx.fillStyle = 'rgba(0,255,255,0.8)';
+
+ctx.fill();
+
+}
+
+}
+
+function init(){
+
+particles = [];
+
+for(let i=0;i<150;i++){
+
+particles.push(new Particle());
+
+}
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(particle=>{
+
+particle.update();
+particle.draw();
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+init();
+animate();
+
+window.addEventListener('resize',()=>{
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+init();
+
+});
+
+</script>
+
+</body>
+</html>

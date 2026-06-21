@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            width: 80%;
+            height: 15vh;
+            background-color: yellow;
+            border: 4px solid;
+            display: none;
+        }
+
+        @media (min-width:1200px){
+            #div1{
+                display: block;
+                background-color: blue;
+                color: white;
+            }
+        }
+
+        @media (min-width:991px) and (max-width:1200px){
+            #div2{
+                display: block;
+                background-color: rgb(255, 0, 212);
+                color: white;
+            }
+        }
+        
+        @media (min-width:768px) and (max-width:991px){
+            #div3{
+                display: block;
+                background-color: rgb(0, 255, 76);
+                color: white;
+            }
+        }
+        
+        @media (min-width:576px) and (max-width:768px){
+            #div4{
+                display: block;
+                background-color: rgb(255, 81, 0);
+                color: white;
+            }
+        }
+        
+        @media (max-width:576px){
+            #div5{
+                display: block;
+                background-color: rgb(143, 122, 3);
+                color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="box" id="div1">I am Desktop </div>
+    <div class="box" id="div2">I am Leptop</div>
+    <div class="box" id="div3">I am Tablet</div>
+    <div class="box" id="div4">I am Android</div>
+    <div class="box" id="div5">I am Phone</div>
+
+</body>
+</html>

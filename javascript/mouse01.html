@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .para{
+            width: 20%;
+            height: 20vh;
+            background-color: aqua;
+            border: 4px solid black;
+        }
+    </style>
+</head>
+<body>
+    <p class="para"  onmousedown="mouseDown()"  onmouseup="mouseUp()" onmousemove="mouseMove()">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam, possimus unde autem obcaecati dolorem ad reiciendis? Dignissimos hic itaque id laboriosam, minus adipisci sequi quis. Error quisquam maxime aliquam. Vero.
+    </p>
+    <script>
+        // let para=document.getElementsByClassName("para")
+        // function mouseDown(){
+        //  para[0].style.backgroundColor="red"
+        // }
+
+         let para=document.querySelector(".para")
+        function mouseDown(){
+         para.style.backgroundColor="red"
+         para.style.color="blue"
+         para.style.width="30%";
+         para.style.height="40vh";
+        }
+        function mouseUp(){
+         para.style.backgroundColor="pink"
+         para.style.color="orange"
+         para.style.width="20%";
+         para.style.height="20vh";
+        }
+        function mouseMove(){
+         para.style.backgroundColor="yellow"
+         para.style.color="green"
+         para.style.width="30%";
+         para.style.height="40vh";
+         para.style.borderRadius="50%";
+         
+        }
+    </script>
+</body>
+</html>

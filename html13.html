@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Header Design</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color:lightblue;
+            padding: 15px 30px;
+        }
+        .block {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 2px solid ;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .block{
+            background-color: white;
+            color: black;
+        }
+        .nav {
+            display: flex;
+            gap: 3px;
+        }
+    </style>
+</head>
+<body> 
+<header>
+    <a href="#" class="block">Kinit</a>
+    <div class="nav">
+        <a href="#" class="block">Home</a>
+        <a href="#" class="block">About</a>
+        <a href="#" class="block">Contact</a>
+    </div>
+</header>
+</body>
+</html>

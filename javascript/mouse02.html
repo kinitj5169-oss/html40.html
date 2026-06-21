@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .div{
+            width: 20%;
+            height: 20vh;
+            background-color: blue;
+            box-sizing: border-box;
+            border: 4px solid black;
+        }
+    </style>
+</head>
+<body>
+    <div class="div"></div>
+    <br>
+    <h1></h1>
+    <script>
+        let div=document.querySelector(".div")
+        let head=document.querySelector("h1")
+        div.addEventListener("mouseenter",()=>{
+            div.style.backgroundColor="red"
+            div.style.boxShadow="10px 11px"
+            head.innerHTML="Mouse Enter bro"
+        })
+        div.addEventListener("mouseleave",()=>{
+            div.style.backgroundColor="green"
+            div.style.boxShadow="0px 0px"
+            head.innerHTML="Mouse Leave bro"
+        })
+    </script>
+</body>
+</html>

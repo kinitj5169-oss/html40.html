@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRITIKA COLLECTION | Cinematic Denim Experience</title>
+    <style>
+        :root {
+            --primary: #0f172a; 
+            --accent: #3b82f6; 
+            --neon-glow: #10b981;
+            --heart-glow: #f43f5e;
+            /* व्हाइट और ब्लैक दोनों नहीं - एक कमाल का लग्जरी डीप रॉयल ओशन एनिमेटेड बेस */
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #111827 100%);
+            --glass-card: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        body { 
+            background: var(--bg-gradient); 
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite; /* एनिमेटेड मूविंग बैकग्राउंड */
+            color: #f8fafc; 
+            padding-bottom: 80px; 
+            overflow-x: hidden;
+        }
+
+        /* BACKROUND MOTION KEYFRAME */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 3D FLOATING BACKGROUND ORBS (भर-भर के एनिमेशन का पहला हिस्सा) */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: -1; pointer-events: none;
+        }
+        .orb-1 { width: 400px; height: 400px; background: var(--accent); top: -10%; left: -10%; animation: floatOrb 12s infinite alternate; }
+        .orb-2 { width: 500px; height: 500px; background: var(--neon-glow); bottom: -10%; right: -10%; animation: floatOrb 18s infinite alternate-reverse; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 80px) scale(1.2); }
+        }
+
+        /* HEADER INTERFACE */
+        header { 
+            position: sticky; 
+            top: 0; 
+            background: rgba(15, 23, 42, 0.6); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000; 
+            padding: 20px 40px; 
+            border-bottom: 1px solid var(--glass-border); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+        .search-box { 
+            padding: 12px 24px; 
+            border-radius: 30px; 
+            border: 1px solid var(--glass-border); 
+            outline: none; 
+            width: 250px;
+            font-size: 14px;
+            transition: var(--transition-bounce);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+        .search-box:focus {
+            width: 320px;
+            border-color: var(--accent);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-center { display: flex; justify-content: center; }
+        
+        /* PULSING HOME BUTTON WITH SHINE EFFECT */
+        .back-btn { 
+            padding: 14px 35px; 
+            background: linear-gradient(45deg, var(--accent), #4f46e5); 
+            color: white; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 800; 
+            font-size: 12px; 
+            letter-spacing: 3px; 
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            transition: var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+        }
+        .back-btn:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 0 35px rgba(59, 130, 246, 0.6);
+        }
+        .back-btn::after {
+            content: ''; position: absolute; top: -50%; left: -60%; width: 30%; height: 200%;
+            background: rgba(255, 255, 255, 0.4); transform: rotate(25deg);
+            transition: 0.5s;
+        }
+        .back-btn:hover::after { left: 140%; }
+        
+        .nav-right { display: flex; gap: 30px; align-items: center; }
+        .icon { cursor: pointer; font-size: 24px; position: relative; transition: var(--transition-bounce); user-select: none; }
+        .icon:hover { transform: scale(1.3) rotate(10deg); }
+        .badge { 
+            position: absolute; top: -5px; right: -10px; 
+            background: linear-gradient(45deg, #f43f5e, #e11d48); 
+            color: white; font-size: 10px; font-weight: 800;
+            border-radius: 50%; padding: 3px 7px; border: 2px solid #0f172a;
+            animation: badgePop 0.4s ease-out forwards;
+        }
+
+        /* CATALOG CONTAINER GRID */
+        .catalog-container { 
+            max-width: 1400px; 
+            margin: 50px auto; 
+            padding: 0 30px; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+            gap: 40px; 
+        }
+        
+        /* 3D CLASS CARD WITH GLASSMORPHISM & HOVER EXPLOSION */
+        .card { 
+            background: var(--glass-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 28px; 
+            overflow: hidden; 
+            padding: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); 
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-bounce); 
+            opacity: 0; 
+            transform: translateY(60px) scale(0.9); 
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .card.reveal { opacity: 1; transform: translateY(0) scale(1); }
+        
+        .card:hover { 
+            transform: translateY(-15px) scale(1.03) rotateZ(1deg); 
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        /* IMAGE ENHANCER WITH HOVER REVEAL */
+        .img-container {
+            width: 100%; height: 320px; border-radius: 20px; overflow: hidden; position: relative;
+        }
+        .card img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card:hover img { transform: scale(1.1) rotate(-1deg); }
+
+        /* NEON FLOATING HEART BUTTON */
+        .heart-btn {
+            position: absolute; top: 15px; right: 15px; 
+            background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-border); width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: var(--transition-bounce); z-index: 10; font-size: 16px;
+        }
+        .heart-btn:hover { transform: scale(1.25); background: #fff; }
+        .heart-btn.liked-active { animation: heartPop 0.4s ease-in-out; }
+
+        /* CONTENT BLOCK */
+        .info { padding: 20px 10px 10px 10px; flex-grow: 1; display: flex; flex-direction: column; }
+        .info h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 12px; letter-spacing: -0.5px; }
+        
+        /* SIZES CHIPS INTERACTION */
+        .size-row { display: flex; gap: 8px; margin-bottom: 20px; }
+        .size-tag {
+            border: 1px solid var(--glass-border); background: rgba(255,255,255,0.02);
+            padding: 6px 14px; font-size: 12px; font-weight: 700; border-radius: 10px;
+            cursor: pointer; transition: all 0.3s; color: #cbd5e1;
+        }
+        .size-tag:hover, .size-tag.selected {
+            background: #fff; color: var(--primary); border-color: #fff;
+            transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+        }
+
+        .price { font-size: 22px; font-weight: 800; color: #60a5fa; margin-top: auto; margin-bottom: 18px; display: flex; align-items: center; gap: 8px;}
+        .price::before { content: '•'; color: var(--neon-glow); animation: blink 1s infinite; }
+
+        /* ADVANCED LIQUID ADD TO CART BUTTON */
+        .btn-add { 
+            width: 100%; padding: 15px; 
+            background: rgba(255, 255, 255, 0.08); color: white; 
+            border: 1px solid var(--glass-border); cursor: pointer; border-radius: 16px; 
+            font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px;
+            transition: var(--transition-smooth); position: relative; overflow: hidden;
+            transition: all 0.3s;
+        }
+        .btn-add:hover { 
+            background: linear-gradient(45deg, var(--neon-glow), #34d399);
+            color: var(--primary); border-color: transparent;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+            transform: translateY(-3px);
+        }
+        .btn-add:active { transform: scale(0.95); }
+
+        /* EXTRA EXPERT ANIMATIONS LIST */
+        @keyframes heartPop { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+        @keyframes badgePop { 0% { transform: scale(0); } 80% { transform: scale(1.3); } 100% { transform: scale(1); } }
+        @keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<!-- FLOATING BLUR ORBS FOR RADICAL VISUAL DEPTH -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<header>
+    <div class="nav-left">
+        <input type="text" id="liveSearchEngine" class="search-box" placeholder="Type to search jeans instantly..." onkeyup="executeSearch()">
+    </div>
+    <div class="nav-center">
+        <a href="#" class="back-btn">Back To Home</a>
+    </div>
+    <div class="nav-right">
+        <span class="icon">❤️<span class="badge" id="wishlist-val">0</span></span>
+        <span class="icon">🛒<span class="badge" id="cart-val">0</span></span>
+    </div>
+</header>
+
+<div class="catalog-container" id="grid"></div>
+
+<script>
+    // 10 High-End Diverse Denim Models Architecture Dataset
+    const jeans = [
+        {name: "001 Matte Slim Indigo", price: "₹2,499", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500", sizes: ["30","32","34"]},
+        {name: "002 Heavy Relaxed Blue", price: "₹2,799", img: "https://images.unsplash.com/photo-1604176354204-9268737828e4?w=500", sizes: ["32","34","36"]},
+        {name: "003 Obsidian Cargo Denim", price: "₹2,999", img: "https://images.unsplash.com/photo-1582552938357-32b906df40cd?w=500", sizes: ["30","32","34"]},
+        {name: "004 Cyber High-Rise Slit", price: "₹2,599", img: "https://images.unsplash.com/photo-1514327605112-b887c0e61c0a?w=500", sizes: ["28","30","32"]},
+        {name: "005 Grunge Vintage Wash", price: "₹2,899", img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500", sizes: ["30","32","36"]},
+        {name: "006 Acid Distressed Grey", price: "₹3,199", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7e803?w=500", sizes: ["32","34","36"]},
+        {name: "007 Infinite Classic Black", price: "₹2,299", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500", sizes: ["30","32","34"]},
+        {name: "008 Chalk White Relaxed", price: "₹2,699", img: "https://images.unsplash.com/photo-1555689502-34b6d06704a8?w=500", sizes: ["28","30","32"]},
+        {name: "009 Mineral Rock Light Stone", price: "₹2,450", img: "https://images.unsplash.com/photo-1525507119023-75dacb8068b6?w=500", sizes: ["32","34","36"]},
+        {name: "010 Liquid Carbon Tapered", price: "₹2,950", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500", sizes: ["30","32","34"]}
+    ];
+
+    const grid = document.getElementById('grid');
+    
+    // Injecting Elements into DOM
+    jeans.forEach((j, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.setAttribute('data-searchname', j.name.toLowerCase());
+        
+        let sizeChips = '';
+        j.sizes.forEach((s, idx) => {
+            sizeChips += `<span class="size-tag ${idx === 0 ? 'selected' : ''}" onclick="changeSize(event, this)">${s}</span>`;
+        });
+
+        card.innerHTML = `
+            <div class="img-container">
+                <button class="heart-btn" onclick="heartTrigger(event, this)">🤍</button>
+                <img src="${j.img}" alt="${j.name}">
+            </div>
+            <div class="info">
+                <h3>${j.name}</h3>
+                <div class="size-row">${sizeChips}</div>
+                <p class="price">${j.price}</p>
+                <button class="btn-add" onclick="cartTrigger(event)">Add to Cart</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    // CASCADE REVEAL ENTRANCE ANIMATION (एक के बाद एक कार्ड्स बाउंस होकर ऊपर आएंगे)
+    setTimeout(() => { 
+        document.querySelectorAll('.card').forEach((c, idx) => {
+            setTimeout(() => { c.classList.add('reveal'); }, idx * 80);
+        }); 
+    }, 150);
+
+    // Dynamic Micro Interaction - Cart Increment Engine
+    let totalCart = 0;
+    function cartTrigger(e) { 
+        e.stopPropagation();
+        totalCart++; 
+        const badge = document.getElementById('cart-val');
+        badge.innerText = totalCart;
+        // रीएनिमेट बैज ऑन क्लिक
+        badge.style.animation = 'none';
+        setTimeout(() => badge.style.animation = 'badgePop 0.3s ease-out', 10);
+    }
+
+    // Dynamic Micro Interaction - Heart Toggle Engine
+    let totalWish = 0;
+    function heartTrigger(e, btn) {
+        e.stopPropagation();
+        btn.classList.add('liked-active');
+        setTimeout(() => btn.classList.remove('liked-active'), 400);
+
+        if(btn.innerText === "🤍") {
+            btn.innerText = "❤️";
+            totalWish++;
+        } else {
+            btn.innerText = "🤍";
+            totalWish--;
+        }
+        document.getElementById('wishlist-val').innerText = totalWish;
+    }
+
+    // Size Selector 
+    function changeSize(e, chip) {
+        e.stopPropagation();
+        const row = chip.parentElement;
+        row.querySelectorAll('.size-tag').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+    }
+
+    // High Performance Search Filter Engine
+    function executeSearch() {
+        const value = document.getElementById('liveSearchEngine').value.toLowerCase();
+        const items = document.querySelectorAll('.card');
+        items.forEach(item => {
+            const nameStr = item.getAttribute('data-searchname');
+            if(nameStr.includes(value)) {
+                item.style.display = "flex";
+            } else {
+                item.style.display = "none";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Increment Decrement Project</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    text-align:center;
+    padding:40px;
+}
+
+.container{
+    width:300px;
+    margin:auto;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    margin-bottom:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+.display{
+    width:120px;
+    height:120px;
+    margin:auto;
+    border:3px solid black;
+    font-size:40px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    font-size:16px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Increment -->
+    <div class="box">
+
+        <h2>Increment</h2>
+
+        <div class="display" id="inc">
+            1
+        </div>
+
+        <button onclick="startInc()">
+            Start
+        </button>
+
+        <button onclick="stopInc()">
+            Stop
+        </button>
+
+    </div>
+
+
+    <!-- Decrement -->
+    <div class="box">
+
+        <h2>Decrement</h2>
+
+        <div class="display" id="dec">
+            100
+        </div>
+
+        <button onclick="startDec()">
+            Start
+        </button>
+
+        <button onclick="stopDec()">
+            Stop
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let incNum = 1;
+let decNum = 100;
+
+let incInterval;
+let decInterval;
+
+
+// Increment Start
+function startInc(){
+
+clearInterval(incInterval);
+
+incInterval = setInterval(()=>{
+
+document.getElementById("inc").innerHTML = incNum;
+
+incNum++;
+
+if(incNum>50){
+incNum=1;
+}
+
+},500);
+
+}
+
+
+// Increment Stop
+function stopInc(){
+clearInterval(incInterval);
+}
+
+
+
+// Decrement Start
+function startDec(){
+
+clearInterval(decInterval);
+
+decInterval = setInterval(()=>{
+
+document.getElementById("dec").innerHTML = decNum;
+
+decNum--;
+
+if(decNum<50){
+decNum=100;
+}
+
+},500);
+
+}
+
+
+// Decrement Stop
+function stopDec(){
+clearInterval(decInterval);
+}
+
+</script>
+
+</body>
+</html>

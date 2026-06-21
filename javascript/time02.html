@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="maindiv">
+        <h1 id="head1">can you stop me when i reach at 5 </h1>
+        <br>
+        <button id="btn1">sart here</button>
+        <button id="btn2">stop here</button>
+    </div>
+    <script>
+        let head1=document.getElementById("head1")
+        let btn1=document.getElementById("btn1")
+        let btn2=document.getElementById("btn2")
+        let num=1;
+        let timeref;
+        let startIncrement=()=>{
+            head1.innerHTML="Loading"
+            timeref=setInterval(()=>{
+                head1.innerHTML=`${num}`
+                num++;
+            },1000)
+        }
+        btn1.addEventListener("click",startIncrement)
+        btn2.addEventListener("click",()=>{
+            clearInterval(timeref);
+            
+        })
+    </script>
+</body>
+</html>

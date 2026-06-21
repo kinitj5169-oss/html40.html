@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Plotlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+html{
+scroll-behavior:smooth; 
+}
+body{
+  background:#f3f3f3;
+  overflow-x:hidden;
+}
+header{
+position:fixed;
+width:100%;
+padding:25px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:10;
+background:rgba(0,0,0,0.4);
+}
+.logo{
+  color:white;
+  font-size:22px;
+  font-weight:600;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:25px;
+  font-size:14px;
+  transition: 0.3s;
+}
+nav a:hover{
+    color: rgb(20, 249, 20);
+}
+.add-btn{
+  background:white;
+  color:#333;
+  padding:8px 18px;
+  border-radius:6px;
+  transition:0.3s;
+}
+.add-btn:hover{
+  background-color: black;
+  color:white; 
+  transform:scale(1.05);
+}
+.hero{
+  height:720px;
+  background:linear-gradient(rgba(35,45,70,0.85),rgba(35,45,70,0.85)),
+  url('https://images.unsplash.com/photo-1507089947368-19c1da9775ae');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+.hero small{
+  letter-spacing:2px;
+  font-size:12px;
+  opacity:0.8;
+}
+.hero h1{
+  font-size:48px;
+  margin:20px 0 40px 0;
+  font-weight:700;
+  animation:floatText 3s ease-in-out infinite alternate;
+}
+@keyframes floatText{
+0%{transform:translateY(0px);}
+100%{transform:translateY(-10px);}
+}
+.search-bar{
+  display:flex;
+  background:white;
+  border-radius:8px;
+  overflow:hidden;
+  width:75%;
+  max-width:1000px;
+  transition:0.4s;
+}
+.search-bar:hover{
+box-shadow:0 0 25px rgba(127,179,255,0.7);
+transform:scale(1.02);
+}
+.search-bar select,
+.search-bar input{
+  flex:1;
+  padding:18px;
+  border:none;
+  outline:none;
+}
+.search-bar button{
+  background:#7f8fa6;
+  border:none;
+  color:white;
+  padding:18px 30px;
+  cursor:pointer;
+transition:0.3s;
+}
+.search-bar button:hover{
+background:#2d334f;
+transform:scale(1.05);
+}
+.icon-row{
+  margin-top:60px;
+  display:flex;
+  gap:60px;
+}
+.icon-box{
+  text-align:center;
+  color:white;
+  font-size:14px;
+}
+.icon-circle{
+  width:70px;
+  height:70px;
+  background:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:auto;
+  margin-bottom:10px;
+  transition: 0.4s;
+  cursor: pointer;
+}
+.icon-circle:hover{
+    transform: translateY(-12px) scale(1.1);
+}
+.popular-section{
+padding:100px 8%;
+text-align:center;
+}
+.popular-section h2{
+font-size:30px;
+}
+.sub-title{
+font-size:12px;
+letter-spacing:2px;
+color:#8a8a8a;
+margin:15px 0 60px 0;
+}
+.popular-wrapper{
+background:#2d334f;
+border-radius:10px;
+padding:50px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+text-align:left;
+transition:0.4s;
+}
+.popular-wrapper:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+.category-menu{
+width:23%;
+}
+.menu-item{
+background:#7fb3ff;
+padding:20px;
+margin-bottom:12px;
+border-radius:6px;
+display:flex;
+align-items:center;
+gap:10px;
+color:#2d334f;
+font-size:14px;
+cursor:pointer;
+transition:all 0.35s ease;
+}
+.menu-item:hover{
+background:white;
+color:#2d334f;
+transform:translateX(8px) scale(1.03);
+box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+.menu-item.active{
+background:#3b4262;
+color:white;
+font-weight:600;
+}
+.content-area{
+width:42%;
+color:white;
+}
+.content-area h3{
+margin-bottom:20px;
+font-size:18px;
+}
+.content-area p{
+font-size:14px;
+line-height:1.7;
+margin-bottom:25px;
+}
+.discover-btn{
+background:white;
+color:#2d334f;
+padding:10px 25px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+transition:0.3s;
+}
+.discover-btn:hover{
+transform:scale(1.05);
+}
+.image-area{
+width:30%;
+}
+.image-area img{
+width:100%;
+border-radius:8px;
+height:320px;
+object-fit:cover;
+transition:0.4s;
+}
+.image-area img:hover{
+transform:scale(1.05);
+}
+.recent-section{
+padding:100px 8%;
+}
+.recent-section h2{
+text-align:center;
+font-size:28px;
+margin-bottom:40px;
+}
+.listing-item{
+display:flex;
+align-items:center;
+background:#e6e6e6;
+margin-bottom:25px;
+border-radius:8px;
+overflow:hidden;
+transition:all 0.4s ease;
+}
+.listing-item:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+.listing-item img{
+width:320px;
+height:220px;
+object-fit:cover;
+transition:transform 0.5s ease;
+}
+.listing-item:hover img{
+transform:scale(1.1) rotate(1deg);
+}
+.listing-details{
+padding:25px;
+flex:1;
+}
+.top-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.price{
+font-weight:600;
+margin:10px 0;
+}
+.features{
+margin-top:15px;
+display:flex;
+gap:30px;
+}
+.contact-btn{
+margin-top:15px;
+padding:8px 18px;
+background:#7f8fa6;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+transition:all 0.3s ease;
+}
+.contact-btn:hover{
+background:#2d334f;
+transform:scale(1.08);
+}
+.contact-section{
+display:flex;
+min-height:100vh;
+}
+.contact-left{
+width:50%;
+background:linear-gradient(#2d334f,#232a43);
+color:white;
+padding:60px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+.contact-left h1{
+font-size:60px;
+letter-spacing:6px;
+margin-bottom:20px;
+}
+.contact-left p{
+font-size:14px;
+line-height:22px;
+margin-bottom:30px;
+}
+.form-row{
+display:flex;
+gap:20px;
+}
+.contact-left input,
+.contact-left textarea{
+width:100%;
+padding:12px;
+border:1px solid white;
+border-radius:25px;
+background:transparent;
+color:white;
+margin-bottom:15px;
+}
+.contact-left textarea{
+border-radius:15px;
+height:90px;
+resize:none;
+}
+.contact-checkbox{
+font-size:13px;
+margin-bottom:20px;
+}
+.contact-btn-submit{
+padding:12px;
+border-radius:25px;
+border:1px solid white;
+background:transparent;
+color:white;
+cursor:pointer;
+transition:0.3s;
+text-align: center;
+width: fit-content;
+min-width: 150px;
+}
+.contact-btn-submit:hover{
+background:white;
+color:#2d334f;
+}
+.contact-right{
+width:50%;
+position:relative;
+}
+.contact-right iframe{
+width:100%;
+height:100%;
+border:0;
+}
+.contact-right::before{
+content:"";
+position:absolute;
+left:0;
+top:0;
+width:120px;
+height:100%;
+background:#7f8fa6;
+opacity:0.6;
+}
+.chat-bubble{
+position:absolute;
+bottom:20px;
+right:20px;
+background:#2d334f;
+color:white;
+padding:10px 16px;
+border-radius:20px;
+font-size:13px;
+}
+footer{
+background:#f0f0f0;
+padding:80px 8%;
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+}
+.footer-box{
+width:30%;
+min-width:250px;
+transition:0.4s;
+}
+.footer-box:hover{
+transform:translateY(-8px);
+}
+.links{
+display:flex;
+gap:50px;
+}
+.links p{
+cursor:pointer;
+transition:0.3s;
+}
+.links p:hover{
+color:#2d334f;
+transform:translateX(6px);
+}
+.contact-numbers{
+display:flex;
+gap:40px;
+margin-top:10px;
+}
+.contact-numbers span{
+cursor:pointer;
+transition:0.3s;
+}
+.contact-numbers span:hover{
+color:#2d334f;
+font-weight:600;
+}
+.copyright{
+text-align:center;
+padding:20px;
+font-size:13px;
+background:#f0f0f0;
+color:#777;
+animation:fadeIn 2s ease;
+}
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@media(max-width:900px){
+.contact-section{
+flex-direction:column;
+}
+.contact-left,
+.contact-right{
+width:100%;
+}
+}
+</style>
+</head>
+<body id="top"> <header>
+<div class="logo">Plotlist</div>
+<nav>
+<a href="#top">HOME</a>
+<a href="#category">CATEGORY</a>
+<a href="#listing">LISTING</a>
+<a href="#contact">CONTACT US</a>
+<a href="#" class="add-btn">Add Your Listing</a>
+</nav>
+</header>
+<div class="hero">
+<small>OVER 36,500+ ACTIVE LISTINGS</small>
+<h1>Find Nearby Places & Things</h1>
+<div class="search-bar">
+<select><option>All Areas</option></select>
+<input type="text" placeholder="Enter a location">
+<select><option>Price Range</option></select>
+<button>Search Now</button>
+</div>
+<div class="icon-row">
+<div class="icon-box"><div class="icon-circle">🏠</div>Apartments</div>
+<div class="icon-box"><div class="icon-circle">🍔</div>Food & Life</div>
+<div class="icon-box"><div class="icon-circle">🚗</div>Cars</div>
+<div class="icon-box"><div class="icon-circle">🛍️</div>Shopping</div>
+<div class="icon-box"><div class="icon-circle">✈️</div>Traveling</div>
+</div>
+</div>
+<section class="popular-section" id="category">
+<h2>Popular Categories</h2>
+<p class="sub-title">CHECK THEM OUT</p>
+<div class="popular-wrapper">
+<div class="category-menu">
+<div class="menu-item active">🏠 Apartments</div>
+<div class="menu-item">🍔 Food & Life</div>
+<div class="menu-item">🚗 Cars</div>
+<div class="menu-item">🛍️ Shopping</div>
+<div class="menu-item">✈️ Traveling</div>
+</div>
+<div class="content-area">
+<h3>One Of The Most Trending Stuffs Right Now!</h3>
+<p>
+Plot Listing is a responsive Bootstrap 5 website template that included 
+4 different HTML pages. This template is provided by TemplateMo website.
+You can apply this layout for your static or dynamic CMS websites.
+</p>
+<button class="discover-btn">Discover More</button>
+</div>
+<div class="image-area">
+<img src="https://images.unsplash.com/photo-1501183638710-841dd1904471">
+</div>
+</div>
+</section>
+<section class="recent-section" id="listing">
+<h2>Recent Listing</h2>
+<div class="listing-item">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+<div class="listing-details">
+<div class="top-row">
+<h4>4. Sunshine Fourth Apartment</h4>
+<span>★★★★★ (24 Reviews)</span>
+</div>
+<p class="price">$5,600 / month with taxes</p>
+<div class="features">
+<span>5 Bedrooms</span>
+<span>3 Bathrooms</span>
+</div>
+<button class="contact-btn">Contact Now</button>
+</div>
+</div>
+<div class="listing-item">
+<img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688">
+<div class="listing-details">
+<div class="top-row">
+<h4>5. Best House Of The Town</h4>
+<span>★★★★★ (32 Reviews)</span>
+</div>
+<p class="price">$6,600 / month with taxes</p>
+<div class="features">
+<span>6 Bedrooms</span>
+<span>3 Bathrooms</span>
+</div>
+<button class="contact-btn">Contact Now</button>
+</div>
+</div>
+<div class="listing-item">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+<div class="listing-details">
+<div class="top-row">
+<h4>6. Amazing Pool Party Villa</h4>
+<span>★★★★★ (40 Reviews)</span>
+</div>
+<p class="price">$3,850 / month with taxes</p>
+<div class="features">
+<span>4 Bedrooms</span>
+<span>3 Bathrooms</span>
+</div>
+<button class="contact-btn">Contact Now</button>
+</div>
+</div>
+</section>
+<section class="contact-section" id="contact">
+<div class="contact-left">
+<h1>CONTACT US</h1>
+<p>Fill out the form and we will contact you soon. For event inquiries like weddings, retreats or full property buyouts contact us directly.</p>
+<form>
+<div class="form-row">
+<input type="text" placeholder="First Name">
+<input type="text" placeholder="Last Name">
+</div>
+<input type="email" placeholder="Email">
+<textarea placeholder="Ask us anything or share your thoughts"></textarea>
+<div class="contact-checkbox">
+<input type="checkbox"> Yes, subscribe me to your newsletter.
+</div>
+<button type="button" class="contact-btn-submit">SUBMIT</button>
+</form>
+</div>
+<div class="contact-right">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215707164102!2d-73.9878441!3d40.7579747!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sin!4v1633512345678!5m2!1sen!2sin" loading="lazy"></iframe>
+<div class="chat-bubble">💬 What's up, Domie?</div>
+</div>
+</section>
+<footer>
+<div class="footer-box">
+<h4>Plotlist</h4>
+<p>If you consider that Plot listing template is useful for your website, please support us a little via PayPal.</p>
+</div>
+<div class="footer-box">
+<h4>Helpful Links</h4>
+<div class="links">
+<div>
+<p onclick="location.href='#category'">Categories</p>
+<p>Reviews</p>
+<p onclick="location.href='#listing'">Listing</p>
+<p onclick="location.href='#contact'">Contact Us</p>
+</div>
+<div>
+<p>About Us</p>
+<p>Awards</p>
+<p>Useful Sites</p>
+<p>Privacy Policy</p>
+</div>
+</div>
+</div>
+<div class="footer-box">
+<h4>Contact Us</h4>
+<p>27th Street of New Town, Digital Villa</p>
+<div class="contact-numbers">
+<span>010-020-0340</span>
+<span>090-080-0760</span>
+</div>
+</div>
+</footer>
+<div class="copyright">
+Copyright © 2021 Plot Listing Co., Ltd. All Rights Reserved.
+<br>Design: TemplateMo
+</div>
+</body>
+</html>

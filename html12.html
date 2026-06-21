@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: rgb(43,141,189);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 5px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .tabs {
+            margin-bottom: 20px;
+        }
+        .tabs a {
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        .tabs .login {
+            color:rgb(34, 34, 162);
+            border-bottom: 2px solid rgb(45, 45, 169);
+            padding-bottom: 3px;
+        }
+        .tabs .register {
+            color: black;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgb(175, 174, 174);
+            border-radius:3px;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background-color:rgb(48, 48, 165);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .forgot {
+            display: block;
+            margin-top: 10px;
+            color: #2b8dbd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .or {
+            text-align: center;
+            margin: 20px 0;
+            color: gray;
+        }
+        .social button {
+            width: 30%;
+            padding: 8px;
+            margin: 5px;
+            border: none;
+            color: white;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .facebook { background-color: #3b5998; }
+        .google { background-color: #db4437; }
+        .twitter { background-color: #1da1f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Form</h2>
+        <div class="tabs">
+            <a href="#" class="login">Login</a>
+            <a href="html 14.html" class="register">Register</a>
+        </div>
+        <input type="email" placeholder="Email Address">
+        <input type="password" placeholder="Password">
+        <button class="login-btn">Login</button>
+        <a href="#" class="forgot">Forgot password</a>
+        <div class="or">or</div>
+        <div style="text-align:center;">
+            <button class="facebook">Facebook</button>
+            <button class="google">Google</button>
+            <button class="twitter">Twitter</button>
+        </div>
+    </div>
+</body>
+</html>

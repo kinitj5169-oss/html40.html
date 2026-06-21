@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix India Clone | Pro Smooth Version</title>
+    <style>
+        :root {
+            --netflix-red: #e50914;
+            --netflix-dark-red: #c11119;
+            --bg-dark: #000;
+            --card-default-gradient: linear-gradient(149deg, #192247 0%, #210e17 100%);
+            --footer-grey: #b3b3b3;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            background: var(--bg-dark); 
+            color: white; 
+            overflow-x: hidden; 
+            scroll-behavior: smooth; 
+        }
+        @keyframes pageLoadReveal {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-content { animation: pageLoadReveal 1.2s ease-out forwards; }
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 20px 5%; position: absolute; width: 100%; z-index: 1000;
+        }
+        .logo { width: 150px; cursor: pointer; }
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+        .lang-btn-header {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 1px solid #777;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .lang-btn-header option {
+            background: #333;
+            color: white;
+        }
+        .btn-signin { background: var(--netflix-red); color: white; padding: 7px 18px; border-radius: 4px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
+        .hero { position: relative; height: 95vh; display: flex; align-items: center; justify-content: center; text-align: center; border-bottom: 8px solid #232323; }
+        .hero-background {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.8) 100%),
+                        url('https://assets.nflxext.com/ffe/siteui/vlv3/b9448d14-5983-4ffc-a4d6-e22223108466/web/IN-en-20260302-TRIFECTA-perspective_1ef91182-c674-4632-9bec-d185993ab154_large.jpg');
+            background-size: cover; background-position: center; z-index: -1;
+        }
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; margin-bottom: 1rem; }
+        .cta-container { margin-top: 25px; text-align: center; }
+        .cta-text { font-size: 1.25rem; margin-bottom: 15px; display: block; }
+        .cta-form { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .cta-input { padding: 1.2rem; width: 450px; background: rgba(22, 22, 22, 0.7); color: white; border: 1px solid rgba(128, 128, 128, 0.7); border-radius: 4px; font-size: 1rem; }
+        .btn-get-started { background: var(--netflix-red); color: white; padding: 15px 35px; border: none; border-radius: 4px; font-size: 1.5rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; }
+        .reasons-section { padding: 70px 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; }
+        .reasons-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .reason-card { 
+            background: var(--card-default-gradient); 
+            padding: 24px; 
+            border-radius: 16px; 
+            min-height: 240px; 
+            display: flex; 
+            flex-direction: column;
+        }
+        .card-icon { font-size: 3.5rem; margin-top: auto; align-self: flex-end; }
+        .faq-section { padding: 70px 5% 100px 5%; border-top: 8px solid #232323; }
+        .faq-wrapper { max-width: 1100px; margin: 0 auto; }
+        .faq-item { 
+            background: #2d2d2d; 
+            margin-bottom: 8px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 24px 30px; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            transition: background 0.25s ease;
+        }
+        .faq-item:hover { 
+            background: #414141; 
+        }
+        footer { padding: 70px 10%; background: #000; color: var(--footer-grey); border-top: 8px solid #232323; }
+        .footer-wrapper { max-width: 1000px; margin: 0 auto; }
+        .footer-top { margin-bottom: 30px; }
+        .footer-top a { color: var(--footer-grey); text-decoration: underline; }
+        .footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px 0; margin-bottom: 40px; }
+        .footer-links a { color: var(--footer-grey); font-size: 0.9rem; text-decoration: underline; }
+        .lang-container { margin-bottom: 30px; }
+        .lang-box { background: rgba(0,0,0,0.8); color: white; border: 1px solid #333; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 0.9rem; }
+        .lang-box option { background: #333; }
+        .footer-country { margin-bottom: 25px; font-size: 0.9rem; }
+        .recaptcha-text { font-size: 0.8rem; line-height: 1.4; color: #737373; }
+        .recaptcha-text a { color: #0071eb; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" class="logo" alt="Netflix">
+        <div class="nav-right">
+            <select class="lang-btn-header">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+            </select>
+            <button class="btn-signin">Sign In</button>
+        </div>
+    </header>
+    <div class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1>Unlimited movies,<br>shows, and more</h1>
+            <p style="font-size: 1.5rem; margin-bottom: 1.5rem;">Starts at ₹149. Cancel at any time.</p>
+            <div class="cta-container">
+                <span class="cta-text">Ready to watch? Enter your email to create or restart your membership.</span>
+                <div class="cta-form">
+                    <input type="email" placeholder="Email address" class="cta-input">
+                    <button class="btn-get-started">Get Started &rsaquo;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="reasons-section">
+        <h2 class="section-title">More reasons to join</h2>
+        <div class="reasons-container">
+            <div class="reason-card"><h3>Enjoy on your TV</h3><p>Watch on smart TVs, PlayStation, Xbox, Chromecast, and more.</p><div class="card-icon">📺</div></div>
+            <div class="reason-card"><h3>Download to watch</h3><p>Save your favourites easily and always have something to watch offline.</p><div class="card-icon">📥</div></div>
+            <div class="reason-card"><h3>Watch everywhere</h3><p>Stream movies on your phone, tablet, laptop and TV.</p><div class="card-icon">📱</div></div>
+            <div class="reason-card"><h3>Profiles for kids</h3><p>Send kids on adventures with their favourite characters in their space.</p><div class="card-icon">🧒</div></div>
+        </div>
+    </section>
+    <section class="faq-section">
+        <div class="faq-wrapper">
+            <h2 style="margin-bottom: 30px; font-size: 2.5rem; text-align: center;">Frequently Asked Questions</h2>
+            <div class="faq-item">What is Netflix? <span>+</span></div>
+            <div class="faq-item">How much does Netflix cost? <span>+</span></div>
+            <div class="faq-item">Where can I watch? <span>+</span></div>
+            <div class="faq-item">How do I cancel? <span>+</span></div>
+            <div class="faq-item">What Can I Watch On Netflix? <span>+</span></div>
+            <div class="faq-item">Is Netflix Is Good For Kids? <span>+</span></div>
+        </div>
+        <div class="cta-container">
+            <span class="cta-text">Ready to watch? Enter your email to create or restart your membership.</span>
+            <div class="cta-form">
+                <input type="email" placeholder="Email address" class="cta-input">
+                <button class="btn-get-started">Get Started &rsaquo;</button>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-wrapper">
+            <p class="footer-top">Questions? Call <a href="tel:000-800-919-1743">000-800-919-1743</a></p>
+            <div class="footer-links">
+                <a href="#">FAQ</a><a href="#">Help Centre</a><a href="#">Account</a><a href="#">Media Centre</a>
+                <a href="#">Investor Relations</a><a href="#">Jobs</a><a href="#">Ways to Watch</a><a href="#">Terms of Use</a>
+                <a href="#">Privacy</a><a href="#">Cookie Preferences</a><a href="#">Corporate Information</a><a href="#">Contact Us</a>
+                <a href="#">Speed Test</a><a href="#">Legal Notices</a><a href="#">Only on Netflix</a>
+            </div>
+            <div class="lang-container">
+                <select class="lang-box">
+                    <option value="en">🌐 &nbsp;English</option>
+                    <option value="hi">🌐 &nbsp;Hindi</option>
+                </select>
+            </div>
+            <p class="footer-country">Netflix India</p>
+            <p class="recaptcha-text">This page is protected by Google reCAPTCHA to ensure you're not a bot. <a href="#">Learn more.</a></p>
+        </div>
+    </footer>
+</body>
+</html>

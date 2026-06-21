@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+z-index:1000;
+transition:0.4s;
+}
+header.scrolled{
+background:black;
+}
+.logo{
+display:flex;
+align-items:center;
+font-size:22px;
+font-weight:700;
+color:white;
+}
+.logo img{
+width:35px;
+margin-right:10px;
+}
+nav ul{
+display:flex;
+list-style:none;
+gap:40px;
+}
+nav ul li{
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+nav ul li:hover{
+color:red;
+}
+.header-btn{
+background:red;
+border:none;
+padding:12px 25px;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+#hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+url("https://images.unsplash.com/photo-1579758629938-03607ccdbaba");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+padding:0 80px;
+color:white;
+}
+.hero-text{
+max-width:500px;
+margin-top:120px;
+animation:slideLeft 1.5s ease;
+}
+.small-title{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:20px;
+}
+.red-line{
+width:60px;
+height:3px;
+background:red;
+}
+.small-title span{
+color:red;
+letter-spacing:2px;
+font-weight:600;
+font-size:14px;
+}
+.hero-heading{
+font-size:55px;
+line-height:1.2;
+margin-bottom:25px;
+}
+.hero-btn{
+background:red;
+border:none;
+padding:15px 30px;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+@keyframes slideLeft{
+0%{opacity:0;transform:translateX(-120px);}
+100%{opacity:1;transform:translateX(0);}
+}
+#about{
+padding:120px 80px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:60px;
+}
+.about-img img{
+width:450px;
+border-radius:10px;
+}
+.about-text{
+max-width:500px;
+}
+.about-text h2{
+font-size:40px;
+margin-bottom:20px;
+}
+.about-text p{
+color:#555;
+margin-bottom:20px;
+line-height:1.6;
+}
+.about-btn{
+background:red;
+border:none;
+padding:14px 28px;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+#services{
+padding:120px 80px;
+background:
+linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),
+url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61");
+background-size:cover;
+background-position:center;
+color:white;
+}
+.services-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+.services-title{
+display:flex;
+align-items:center;
+gap:15px;
+}
+.services-title h3{
+color:red;
+letter-spacing:2px;
+}
+.services-btn{
+background:red;
+border:none;
+padding:12px 25px;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+.services-main{
+font-size:45px;
+margin-bottom:60px;
+}
+.services-cards{
+display:flex;
+gap:40px;
+}
+.service-box{
+background:white;
+color:black;
+padding:40px;
+text-align:center;
+border-radius:8px;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+.service-box img{
+width:60px;
+margin-bottom:20px;
+}
+.service-box h4{
+font-size:20px;
+margin-bottom:15px;
+}
+.service-box p{
+color:#666;
+font-size:14px;
+margin-bottom:20px;
+}
+.discover{
+position:absolute;
+bottom:-60px;
+left:0;
+width:100%;
+background:red;
+color:white;
+padding:15px;
+font-weight:600;
+transition:0.4s;
+}
+.service-box:hover .discover{
+bottom:0;
+}
+#feedback{
+padding:120px 80px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:60px;
+}
+.feedback-img img{
+width:450px;
+border-radius:10px;
+}
+.feedback-text{
+max-width:500px;
+}
+.feedback-title{
+font-size:40px;
+color:#2f4583;
+margin-bottom:20px;
+}
+.feedback-text p{
+color:#555;
+line-height:1.6;
+margin-bottom:30px;
+}
+.client-info{
+display:flex;
+gap:10px;
+align-items:center;
+}
+.client-info span{
+color:#777;
+font-size:14px;
+}
+#gallery{
+padding:120px 80px;
+background:#f8f8f8;
+}
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+grid-auto-rows:200px;
+gap:20px;
+}
+.gallery-grid img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:10px;
+}
+.gallery-big{grid-row:span 2;}
+.gallery-tall{grid-row:span 2;}
+#trainers{
+padding:120px 80px;
+}
+.trainer-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:60px;
+}
+.trainer-title{
+display:flex;
+align-items:center;
+gap:15px;
+}
+.trainer-title span{
+color:red;
+font-weight:600;
+letter-spacing:2px;
+}
+.trainer-main{
+font-size:40px;
+color:#2f4583;
+}
+.trainer-btn{
+background:red;
+border:none;
+padding:12px 25px;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+.trainer-cards{
+display:flex;
+gap:40px;
+}
+.trainer-card{
+position:relative;
+border-radius:10px;
+overflow:hidden;
+}
+.trainer-card img{
+width:350px;
+height:450px;
+object-fit:cover;
+display:block;
+}
+.trainer-info{
+position:absolute;
+bottom:70px;
+left:20px;
+color:white;
+}
+.trainer-role{
+font-size:12px;
+letter-spacing:2px;
+}
+.trainer-name{
+font-size:20px;
+font-weight:600;
+}
+.trainer-hover{
+position:absolute;
+bottom:-70px;
+left:0;
+width:100%;
+background:red;
+display:flex;
+justify-content:center;
+gap:25px;
+padding:15px;
+transition:0.4s;
+}
+.trainer-hover img{
+width:22px;
+height:22px;
+}
+.trainer-card:hover .trainer-hover{
+bottom:0;
+}
+.offer-section{
+background:#062f4a;
+padding:120px 80px;
+}
+.offer-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+max-width:1200px;
+margin:auto;
+}
+.offer-text h2{
+color:white;
+font-size:60px;
+font-weight:800;
+line-height:1.2;
+}
+.offer-btn button{
+background:#ff1a1a;
+border:none;
+color:white;
+padding:18px 45px;
+font-size:14px;
+font-weight:700;
+letter-spacing:1px;
+cursor:pointer;
+transition:0.3s;
+}
+.offer-btn button:hover{
+background:#e60000;
+transform:translateY(-3px);
+}
+@media(max-width:900px){
+.offer-container{
+flex-direction:column;
+gap:40px;
+text-align:center;
+}
+.offer-text h2{
+font-size:40px;
+}}
+.schedule-section{
+background:white;
+padding:120px 80px;
+text-align:center;
+}
+.schedule-tag{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+margin-bottom:20px;
+}
+.schedule-line{
+width:50px;
+height:3px;
+background:#ff1a1a;
+}
+.schedule-tag span{
+color:#ff1a1a;
+font-size:14px;
+font-weight:600;
+letter-spacing:1px;
+}
+.schedule-section h2{
+font-size:48px;
+color:#342b52;
+font-weight:800;
+margin-bottom:60px;
+line-height:1.2;
+}
+.days-row{
+background:#fafafa;
+padding:30px;
+display:flex;
+justify-content:space-between;
+margin-bottom:40px;
+}
+.days-row div{
+font-weight:600;
+color:#342b52;
+padding:12px 20px;
+cursor:pointer;
+}
+.days-row .active{
+background:#ff1a1a;
+color:white;
+}
+.schedule-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:20px;
+}
+.time-box{
+background:#ffffff;
+padding:30px;
+text-align:center;
+transition:0.3s;
+}
+.time-label{
+background:black;
+color:white;
+display:inline-block;
+padding:8px 20px;
+font-size:14px;
+margin-bottom:15px;
+}
+.class-name{
+font-weight:700;
+color:#342b52;
+}
+.trainer{
+font-size:14px;
+color:#888;
+margin-top:5px;
+}
+.time-box.active{
+background:#ff1a1a;
+color:white;
+}
+.time-box.active .time-label{
+background:white;
+color:black;
+}
+.time-box.active .class-name,
+.time-box.active .trainer{
+color:white;
+}
+.time-box:hover{
+background:#ff1a1a;
+color:white;
+cursor:pointer;
+}
+.time-box:hover .time-label{
+background:white;
+color:black;
+}
+.time-box:hover .class-name,
+.time-box:hover .trainer{
+color:white;
+}
+#contact-section{
+padding:120px 80px;
+background:#f2f5f7;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:80px;
+}
+.contact-image img{
+width:420px;
+border-radius:10px;
+}
+.contact-content{
+width:100%;
+max-width:650px;
+}
+.contact-title{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:20px;
+}
+.contact-line{
+width:50px;
+height:3px;
+background:#ff1a1a;
+}
+.contact-title span{
+color:#ff1a1a;
+font-size:14px;
+font-weight:600;
+letter-spacing:1px;
+}
+.contact-content h2{
+font-size:48px;
+color:#352d54;
+margin-bottom:50px;
+font-weight:800;
+}
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+.form-group{
+display:flex;
+flex-direction:column;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+border:none;
+border-bottom:2px solid #cfd6dc;
+background:transparent;
+padding:12px 0;
+font-size:16px;
+outline:none;
+}
+.form-group textarea{
+grid-column:span 2;
+height:100px;
+resize:none;
+}
+.contact-btn{
+margin-top:40px;
+}
+.contact-btn button{
+background:#ff1a1a;
+border:none;
+padding:16px 40px;
+color:white;
+font-weight:700;
+letter-spacing:1px;
+cursor:pointer;
+transition:0.3s;
+}
+.contact-btn button:hover{
+background:#e60000;
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+.blog-section{
+padding:120px 80px;
+background:#f5f7fa;
+text-align:center;
+}
+.blog-tag{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+margin-bottom:20px;
+}
+.blog-line{
+width:50px;
+height:3px;
+background:#ff1a1a;
+}
+.blog-tag span{
+color:#ff1a1a;
+font-weight:600;
+font-size:14px;
+letter-spacing:1px;
+}
+.blog-section h2{
+font-size:48px;
+color:#2f2a50;
+margin-bottom:70px;
+font-weight:800;
+}
+.blog-grid{
+display:flex;
+gap:40px;
+justify-content:center;
+}
+.blog-card{
+width:500px;
+text-align:left;
+}
+.blog-img{
+position:relative;
+overflow:hidden;
+}
+.blog-img img{
+width:100%;
+display:block;
+transition:0.4s;
+}
+.blog-img:hover img{
+transform:scale(1.1);
+}
+.date-box{
+position:absolute;
+bottom:20px;
+left:20px;
+background:#ff1a1a;
+color:white;
+padding:12px 20px;
+text-align:center;
+font-weight:700;
+}
+.date-box span{
+display:block;
+font-size:12px;
+}
+.blog-content{
+background:#eef2f5;
+padding:30px;
+}
+.blog-category{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:15px;
+}
+.blog-category-line{
+width:40px;
+height:3px;
+background:#ff1a1a;
+}
+.blog-category span{
+color:#ff1a1a;
+font-weight:600;
+font-size:14px;
+}
+.blog-title{
+font-size:22px;
+font-weight:700;
+color:#1d1d2c;
+cursor:pointer;
+transition:0.3s;
+}
+.blog-title:hover{
+color:#ff1a1a;
+}
+.footer{
+background:
+linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),
+url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61");
+background-size:cover;
+background-position:center;
+padding:100px 80px;
+color:white;
+}
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:60px;
+margin-bottom:60px;
+}
+.footer-title{
+font-weight:700;
+margin-bottom:20px;
+font-size:16px;
+letter-spacing:1px;
+}
+.footer ul{
+list-style:none;
+}
+.footer ul li{
+margin-bottom:12px;
+color:#ccc;
+font-size:14px;
+}
+.footer-logo{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:15px;
+}
+.footer-logo img{
+width:35px;
+}
+.footer-logo span{
+font-size:26px;
+font-weight:700;
+}
+.footer-text{
+color:#ccc;
+font-size:14px;
+line-height:1.6;
+margin-bottom:20px;
+}
+.footer-social{
+display:flex;
+gap:15px;
+}
+.footer-social img{
+width:20px;
+cursor:pointer;
+filter:invert(1);
+}
+.footer-line{
+width:100%;
+height:1px;
+background:#444;
+margin:40px 0;
+}
+.footer-copy{
+text-align:center;
+color:#bbb;
+font-size:14px;
+}
+</style>
+</head>
+<body>
+<header id="header">
+<div class="logo">
+<img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png">
+FITNESS
+</div>
+<nav>
+<ul>
+<a href="#hero">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#feedback">Schedule</a>
+<a href="#gallary">Gallary</a>
+<a href="#trainers">Blog</a>
+<a href="#contact-section">contact</a>
+</ul>
+</nav>
+<button class="header-btn">Become A Member</button>
+</header>
+<section id="hero">
+<div class="hero-text">
+<div class="small-title">
+<div class="red-line"></div>
+<span>WITH PATRICK POTTER</span>
+</div>
+<h1 class="hero-heading">
+Build Perfect Body <br>
+Shape For Good And <br>
+Healthy Life
+</h1>
+<button class="hero-btn">Become A Member</button>
+</div>
+</section>
+<section id="about">
+<div class="about-img">
+<img src="https://images.unsplash.com/photo-1605296867424-35fc25c9212a">
+</div>
+<div class="about-text">
+<div class="small-title">
+<div class="red-line"></div>
+<span>ABOUT OUR GYM</span>
+</div>
+<h2>We Provide Best Fitness Training</h2>
+<p>Brook presents your services with flexible, convenient and cdpose layouts. You can select your favorite layouts & elements for cular ts with unlimited ustomization possibilities. Pixel-perfect replication of the designers is intended.</p>
+<p>Brook presents your services with flexible, convefnient and chient anipurpose layouts. You can select your favorite layouts.
+</p>
+<button class="about-btn">Become A Member</button>
+</div>
+</section>
+<section id="services">
+<div class="services-header">
+<div class="services-title">
+<div class="red-line"></div>
+<h3>OUR SERVICES FOR YOU</h3>
+</div>
+<button class="services-btn">More Services</button>
+</div>
+<h2 class="services-main">
+PUSH YOUR LIMITS FORWARD<br>
+We Offer to you
+</h2>
+<div class="services-cards">
+<div class="service-box">
+<img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png">
+<h4>Quality Equipment</h4>
+<p>The sea freight service has grown consider ably in recent years. We spend timetting to kn.</p>
+<div class="discover">Discover More About Us</div>
+</div>
+<div class="service-box">
+<img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png">
+<h4>Health Caring</h4>
+<p>The sea freight service has grown consider ably in recent years. We spend timetting to kn..</p>
+<div class="discover">Discover More About Us</div>
+</div>
+<div class="service-box">
+<img src="https://cdn-icons-png.flaticon.com/512/2964/2964556.png">
+<h4>Gym Strategies</h4>
+<p>The sea freight service has grown consider ably in recent years. We spend timetting to kn..</p>
+<div class="discover">Discover More About Us</div>
+</div>
+</div>
+</section>
+<section id="feedback">
+<div class="feedback-img">
+<img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc">
+</div>
+<div class="feedback-text">
+<div class="small-title">
+<div class="red-line"></div>
+<span>CLIENT FEEDBACK</span>
+</div>
+<h2 class="feedback-title">
+What Our Client Think About Our Gym
+</h2>
+<p>Brook presents your services with flexible, convenient and cdpose layouts. You can select your favorite layouts & elements for cular ts with unlimited ustomization possibilities. Pixel-perfect replication of the designers is intended.</p>
+<div class="client-info">
+<h3>John Smith</h3>
+<span>Gym Trainer</span>
+</div>
+</div>
+</section>
+<section id="gallary">
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61" class="gallery-big">
+<img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e">
+<img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a">
+<img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd" class="gallery-tall">
+<img src="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c">
+</div>
+</section>
+<section id="trainers">
+<div class="trainer-header">
+<div>
+<div class="trainer-title">
+<div class="red-line"></div>
+<span>OUR TEAM MEMBERS</span>
+</div>
+<h2 class="trainer-main">
+Our Most Experienced Trainers
+</h2>
+</div>
+<button class="trainer-btn">More Services</button>
+</div>
+<div class="trainer-cards">
+<div class="trainer-card">
+<img src="https://images.unsplash.com/photo-1605296867424-35fc25c9212a">
+<div class="trainer-info">
+<div class="trainer-role">Creative Director</div>
+<div class="red-line"></div>
+<div class="trainer-name">Patrick Potter</div>
+</div>
+<div class="trainer-hover">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+</div>
+</div>
+<div class="trainer-card">
+<img src="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c">
+<div class="trainer-info">
+<div class="trainer-role">Creative Director</div>
+<div class="red-line"></div>
+<div class="trainer-name">John Carter</div>
+</div>
+<div class="trainer-hover">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+</div>
+</div>
+<div class="trainer-card">
+<img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a">
+<div class="trainer-info">
+<div class="trainer-role">Creative Director</div>
+<div class="red-line"></div>
+<div class="trainer-name">David Smith</div>
+</div>
+<div class="trainer-hover">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+</div>
+</div>
+</div>
+</section>
+<script>
+window.addEventListener("scroll",function(){
+let header=document.getElementById("header");
+if(window.scrollY>100){
+header.classList.add("scrolled");
+}else{
+header.classList.remove("scrolled");
+}
+});
+</script>
+<section class="offer-section">
+<div class="offer-container">
+<div class="offer-text">
+<h2>
+April membership offer <br>
+available Now
+</h2>
+</div>
+<div class="offer-btn">
+<button>MORE SERVICES</button>
+</div>
+</div>
+</section>
+<section class="schedule-section">
+<div class="schedule-tag">
+<div class="schedule-line"></div>
+<span>OUR TIME SCHEDULE</span>
+</div>
+<h2>
+SELECT THE PERFECT TIME<br>
+YOU NEED NOW
+</h2>
+<div class="days-row">
+<div>Saturday</div>
+<div>Sunday</div>
+<div>Monday</div>
+<div>Tuesday</div>
+<div>Wednesday</div>
+<div>Thursday</div>
+<div class="active">Friday</div>
+</div>
+<div class="schedule-grid">
+<div class="time-box">
+<div class="time-label">6am - 8am</div>
+<div class="class-name">Body Building</div>
+<div class="trainer">Trainer John</div>
+</div>
+<div class="time-box">
+<div class="time-label">8am - 10am</div>
+<div class="class-name">Weight Loss</div>
+<div class="trainer">Trainer Mike</div>
+</div>
+<div class="time-box">
+<div class="time-label">10am - 12pm</div>
+<div class="class-name">Fitness Training</div>
+<div class="trainer">Trainer David</div>
+</div>
+<div class="time-box">
+<div class="time-label">12pm - 2pm</div>
+<div class="class-name">Yoga Class</div>
+<div class="trainer">Trainer Emma</div>
+</div>
+<div class="time-box active">
+<div class="time-label">2pm - 4pm</div>
+<div class="class-name">Cardio Workout</div>
+<div class="trainer">Trainer Alex</div>
+</div>
+</div>
+</section>
+<section id="contact-section">
+<div class="contact-image">
+<img src="https://images.unsplash.com/photo-1605296867424-35fc25c9212a">
+</div>
+<div class="contact-content">
+<div class="contact-title">
+<div class="contact-line"></div>
+<span>CONTACT FORM</span>
+</div>
+<h2>
+FEEL FREE TO CONTACT<br>
+WITH US!
+</h2>
+<div class="form-grid">
+<div class="form-group">
+<input type="text" placeholder="Name">
+</div>
+<div class="form-group">
+<input type="text" placeholder="Phone">
+</div>
+<div class="form-group">
+<select>
+<option>Boxing</option>
+<option>Body Building</option>
+<option>Yoga</option>
+</select>
+</div>
+<div class="form-group">
+<input type="email" placeholder="Email">
+</div>
+<div class="form-group" style="grid-column:span 2;">
+<textarea placeholder="Message"></textarea>
+</div>
+</div>
+<div class="contact-btn">
+<button>SEND MESSAGE</button>
+</div>
+</div>
+</section>
+<section class="blog-section">
+<div class="blog-tag">
+<div class="blog-line"></div>
+<span>RECENT NEWS FROM BLOG</span>
+</div>
+<h2>
+GYM TIPS NEWS FOR YOU<br>
+THAT SELECTED BY US
+</h2>
+<div class="blog-grid">
+<div class="blog-card">
+<div class="blog-img">
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61">
+<div class="date-box">
+24
+<span>Nov</span>
+</div>
+</div>
+<div class="blog-content">
+<div class="blog-category">
+<div class="blog-category-line"></div>
+<span>Creative director</span>
+</div>
+<div class="blog-title">
+Footprints in Time is perfect House in Kurashiki
+</div>
+</div>
+</div>
+<div class="blog-card">
+<div class="blog-img">
+<img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd">
+<div class="date-box">
+24
+<span>Nov</span>
+</div>
+</div>
+<div class="blog-content">
+<div class="blog-category">
+<div class="blog-category-line"></div>
+<span>Creative director</span>
+</div>
+<div class="blog-title">
+Footprints in Time is perfect House in Kurashiki
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="footer">
+<div class="footer-grid">
+<div>
+<div class="footer-title">COMPANY</div>
+<ul>
+<li>About Us</li>
+<li>Company</li>
+<li>Press & Blog</li>
+<li>Privacy Policy</li>
+</ul>
+</div>
+<div>
+<div class="footer-title">OPEN HOUR</div>
+<ul>
+<li>Monday 11am–7pm</li>
+<li>Tuesday–Friday 11am–8pm</li>
+<li>Saturday 10am–8pm</li>
+<li>Sunday 10am–8pm</li>
+</ul>
+</div>
+<div>
+<div class="footer-title">RESOURCES</div>
+<ul>
+<li>Home Insurance</li>
+<li>Travel Insurance</li>
+<li>Car Insurance</li>
+<li>Business Insurance</li>
+<li>Heal Insurance</li>
+</ul>
+</div>
+<div>
+<div class="footer-logo">
+<img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png">
+<span>FITNESS</span>
+</div>
+<p class="footer-text">
+GThe trade war currently ensuing between te US and several nations around the globe, most fiercely with.
+</p>
+<div class="footer-social">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+</div>
+</div>
+</div>
+<div class="footer-line"></div>
+<div class="footer-copy">
+Copyright ©2026 All rights reserved | This template is made with ♥ by Colorlib
+</div>
+</footer>
+</body>
+</html>

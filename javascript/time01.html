@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="maindiv">
+        <br>
+        <h1>do you want to know my name </h1>
+        <br>
+        <button id="btn">Click Here</button>
+    </div>
+
+    <script>
+        let head=document.querySelector("h1")
+        let btn=document.querySelector("#btn")
+        let KnowName=()=>{
+            head.innerHTML=`Loading ........`
+            setTimeout(()=>{
+                head.innerHTML=`Khiladi Bhaiya` ;
+
+            },4000)
+        }
+        btn.addEventListener('click',KnowName);
+    </script>
+</body>
+</html>

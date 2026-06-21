@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amazon Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+        header {
+            background-color: black;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid orange; 
+        }
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 85vh;
+            margin-top: 20px; 
+        }
+        .block {
+            width: 320px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid black;
+        }
+        .block img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: contain; 
+            background-color: white;
+            padding: 10px;
+        }
+        .block h2 {
+            margin-top: 15px;
+        }
+        .block button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .block a {
+            display: block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>My Website</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="block">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo">
+            <h2>Amazon</h2>
+            <button>Submit</button>
+            <a href="https://www.amazon.in" target="_blank">Read More</a>
+        </div>
+    </div>
+</body>
+</html>
